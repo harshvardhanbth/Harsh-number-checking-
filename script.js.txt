@@ -1,0 +1,22 @@
+   document.getElementById('lookup-button').addEventListener('click', function() {
+       const phoneNumber = document.getElementById('phone-number').value;
+
+       // Simulate an API call to get owner details
+       // In a real application, you would replace this with an actual API call
+       const mockData = {
+           '1234567890': { ownerName: 'John Doe', registrationDetails: 'Registered in California' },
+           '0987654321': { ownerName: 'Jane Smith', registrationDetails: 'Registered in New York' },
+       };
+
+       const result = mockData[phoneNumber];
+
+       if (result) {
+           document.getElementById('owner-name').textContent = `Owner Name: ${result.ownerName}`;
+           document.getElementById('registration-details').textContent = `Registration Details: ${result.registrationDetails}`;
+           document.getElementById('result').style.display = 'block';
+       } else {
+           alert('Number not found or invalid.');
+           document.getElementById('result').style.display = 'none';
+       }
+   });
+   
